@@ -504,36 +504,92 @@
 
     <section id="contacto">
       <h2>8. Formulario - Únete al Club</h2>
-      <form>
-        <label>Nombre completo:</label><input type="text" placeholder="Escribe tu nombre" required>
-        <label>Correo o WhatsApp:</label><input type="email" placeholder="ejemplo@correo.com">
-        <label>Grupo:</label>
-        <select required><option value="">Elige tu grupo</option>
-            <option>1A</option>
-            <option>1B</option>
-            <option>3A</option>
-            <option>3B</option>
-            <option>5A</option>
-            <option>5B</option>
+      <form id="formulario" method="get">
+        <label for="nombre">Nombre completo:</label>
+        <input id="nombre" type="text" placeholder="Escribe tu nombre" required>
+        
+        <label for="correo">Correo o WhatsApp:</label>
+        <input id="correo" type="email" placeholder="ejemplo@correo.com">
+        <label for="grupo">Grupo:</label>
+        
+        <select id="grupo" required>
+            <option value="">Elige tu grupo</option>
+            <option value="1A">1A</option>
+            <option value="1B">1B</option>
+            <option value="3A">3A</option>
+            <option value="3B">3B</option>
+            <option value="5A">5A</option>
+            <option value="5B">5B</option>
         </select>
+        
         <label>¿Qué te gusta leer?</label><br>
-        <input type="radio" name="genero"> Terror 
-        <input type="radio" name="genero"> Romance 
-        <input type="radio" name="genero"> Manga / Cómic 
-        <input type="radio" name="genero"> Deportes
+        <input type="radio" id="g1" name="genero" value="Terror"> Terror
+        <input type="radio" id="g2" name="genero" value="Romance"> Romance
+        <input type="radio" id="g3" name="genero" value="Manga / Cómic"> Manga / Cómic
+        <input type="radio" id="g4" name="genero" value="Deportes"> Deportes
         <br><br>
-        <label><input type="checkbox" required> Acepto ir los martes y jueves al salir de la escuela.</label><br><br>
+        
+        <label><input type="checkbox" id="acepto"> Acepto ir los martes y jueves al salir de la escuela.</label><br><br>
         <label>¿Qué días puedes ir?</label><br>
-        <input type="checkbox" checked> Martes 
-        <input type="checkbox" checked> Jueves
+        <input type="checkbox" id="dia1" value="Martes" checked> Martes
+        <input type="checkbox" id="dia2" value="Jueves" checked> Jueves
         <br><br>
-        <label>¿Qué libro quieres leer primero?</label>
-        <input type="text" placeholder="Ej. Diario de Greg">
-        <label>¿Por qué quieres unirte?</label>
-        <textarea rows="3" placeholder="Escribe tu motivo..."></textarea><br>
+        
+        <label for="libro">¿Qué libro quieres leer primero?</label>
+        <input id="libro" type="text" placeholder="Ej. Diario de Greg">
+        
+        <label for="motivo">¿Por qué quieres unirte?</label>
+        <textarea id="motivo" rows="3" placeholder="Escribe tu motivo..."></textarea><br>
+        
         <button type="submit">Quiero unirme 📚</button>
         <button type="reset" style="background:#8d6e63;">Limpiar</button>
-      </form>
+    </form>
+    <br><br>
+    <h2 style="font-size: 35px;">Datos ingresados:</h2>
+    <p id="resultado"></p>
+    
+    <script>
+    document.getElementById("formulario").onsubmit = function(event) {
+        event.preventDefault();
+        
+        let nombre = document.getElementById("nombre").value;
+        let email = document.getElementById("correo").value;
+        let grupo = document.getElementById("grupo").value;
+        let libro = document.getElementById("libro").value;
+        let motivo = document.getElementById("motivo").value;
+        
+        let genero = "";
+        if (document.getElementById("g1").checked == true) {
+            genero = document.getElementById("g1").value;
+        }
+        if (document.getElementById("g2").checked == true) {
+            genero = document.getElementById("g2").value;
+        }
+        if (document.getElementById("g3").checked == true) {
+            genero = document.getElementById("g3").value;
+        }
+        if (document.getElementById("g4").checked == true) {
+            genero = document.getElementById("g4").value;
+        }
+        
+        let dias = "";
+        if (document.getElementById("dia1").checked == true) {
+            dias = dias + " " + document.getElementById("dia1").value;
+        }
+        if (document.getElementById("dia2").checked == true) {
+            dias = dias + " " + document.getElementById("dia2").value;
+        }
+        
+        document.getElementById("resultado").innerText = 
+        "Nombre Completo: " + nombre + "\n" + 
+        " | Correo: " + email + "\n" + 
+        " | Grupo: " + grupo + "\n" + 
+        " | Género favorito: " + genero + "\n" + 
+        " | Días disponibles:" + dias + "\n" + 
+        " | Primer libro: " + libro + "\n" + 
+        " | Motivo: " + motivo;
+        };
+        </script>
 
       <p style="margin-top:15px;">
         <a href="#inicio">⬆️ ANCLAJE: Volver al inicio</a> | 
