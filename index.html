@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -88,6 +88,15 @@
         border-radius:15px; 
         box-shadow:0 3px 10px rgba(0,0,0,0.1); 
         scroll-margin-top:70px;
+        /*transiciones*/
+        transition: transform 0.5s ease,
+        box-shadow 0.5s ease,
+        background 0.5s ease;;
+    }
+    section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+        background: #fff8e1;
     }
     h1 {
         font-size:32px; 
@@ -170,11 +179,14 @@
         clip-path:circle(50% at 50% 50%); 
         -webkit-mask-image:radial-gradient(circle, black 70%, transparent 71%); 
         mask-image:radial-gradient(circle, black 70%, transparent 71%);
+        transition: transform .5s ease, 
+        border-radius .5s ease;
     }
     .galeria img:hover {
         transform:scale(1.1) rotate(3deg); 
         opacity:0.7; 
         clip-path:polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        border-radius: 20px;
     }
     .mascara-libro {
         width:100%; 
@@ -468,8 +480,9 @@
       <h2>5. Sección Audiolibros</h2>
       <p><b>Reproduce el Audiolibro:</b></p>
       <audio controls style="width:100%">
-        <source src="" type="audio/mpeg">Tu navegador no soporta audio.</audio>
-        <source src="1984GeorgeOrwell.mp3" type="audio/mpeg">
+        <source src="ad2.mp3" type="audio/mpeg">Tu navegador no soporta audio.
+    </audio>
+        
       <br><br>  
       <p style="font-size:13px; margin-top:8px;"> 1984 de George Orwell</p>
     </section>
@@ -477,7 +490,7 @@
     <section id="video">
       <h2>6. Reseñas</h2>
       <video controls width="100%" style="border-radius:12px; background:#000;">
-        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">Tu navegador no soporta video.</video>
+        <source src="video1.mp4" type="video/mp4">Tu navegador no soporta video.</video>
     </section>
 
     <section id="marcos">
@@ -591,14 +604,12 @@
         </script>
 
       <p style="margin-top:15px;">
-        <a href="#inicio">⬆️ ANCLAJE: Volver al inicio</a> | 
-        <a href="#galeria">🖼️ ANCLAJE: Ir a Galería</a></p>
+        <a href="#inicio">⬆️ IR AL INICIO</a> | 
+        <a href="#galeria">🖼️ IR A NUESTROS TÍTULOS</a></p>
     </section>
 
     <p style="text-align:center; padding:15px; opacity:0.7;">Hecho por: [ISMARY ARREDONDO] | Proyecto: Actividades de la Escuela | Club de Lectura Martes y Jueves | IMPLEMENTA APLICACIONES WEB | 02/12/2026</p>
   </main>
 </div>
-</body>
-</html>
 </body>
 </html>
